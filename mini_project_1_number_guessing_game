@@ -1,0 +1,25 @@
+# Build a game where the user has 5 tries to guess a random number between 1 and 20.
+
+# Rules
+# if they guess to high - tell them "too high"
+# if they guess to low - tell them "too low"
+# if they guess the number correctly - tell them they guessed correctly
+# if they run out of guesses - tell them "no more guesses - the number was _"
+
+import random
+target = random.randint(1,20)
+
+# iterate through 5 guesses
+for attempt in range(1,6):
+  guess = int(input('Guess a number: '))
+  if guess == target:
+    print('Woohoo! You guessed correctly!')
+    break
+# Check if it's the last attempt
+  if attempt == 5: 
+    print(f'Game Over! No more guesses - the number was {target}.') # Updated message
+    break
+  elif guess < target:
+    print('Too Low! Try again!')
+  elif guess > target:
+    print('Too High! Try again!')
